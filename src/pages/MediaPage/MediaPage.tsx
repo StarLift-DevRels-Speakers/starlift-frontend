@@ -18,6 +18,8 @@ import type { MediaFile } from '@/types/domain';
 import { formatFileSize } from '@/utils/file';
 import styles from './MediaPage.module.scss';
 
+const speechAnalysisEnabled = import.meta.env.VITE_AUDIO_ANALYSIS_ENABLED !== 'false';
+
 /** Speaker's media files for talks and speeches, stored on the backend. */
 export function MediaPage() {
   const { media, talks } = useAppState();
@@ -27,7 +29,8 @@ export function MediaPage() {
   const [fileToDelete, setFileToDelete] = useState<MediaFile>();
   const { checks, reload: reloadChecks } = useAudienceFitChecks();
   const [openedCheck, setOpenedCheck] = useState<AudienceFitCheckDto>();
-  const audio = useAudioAnalyses(media.some((file) => isAudioFile(file.name)));
+  const hasAudio = speechAnalysisEnabled && media.some((file) => isAudioFile(file.name));
+  const audio = useAudioAnalyses(hasAudio);
   const openedAudio = media.find((file) => file.id === params.get('analysis'));
   const openedJob = audio.jobs.find((job) => job.mediaId === openedAudio?.id);
   const openAudio = (mediaId: string) => setParams((current) => { current.set('analysis', mediaId); return current; });
@@ -74,7 +77,7 @@ export function MediaPage() {
           <Alert tone="neutral">
             Файлы хранятся на сервере: презентации, документы, тексты, изображения и аудио до 50 МБ.
           </Alert>
-          {media.some((file) => isAudioFile(file.name)) && <Alert tone="info" title="Анализ речи">
+          {hasAudio && <Alert tone="info" title="Анализ речи">
             Запись репетиции или выступления на русском: MP3, WAV, OGG, M4A без видео, до 60 минут.
             Получите расшифровку, темп, паузы и фрагменты для переслушивания. Основной сценарий — один спикер.
           </Alert>}
@@ -98,7 +101,7 @@ export function MediaPage() {
                     </Button>
                   }
                 >
-                  {isAudioFile(file.name) && (() => {
+                  {speechAnalysisEnabled && isAudioFile(file.name) && (() => {
                     const job = audio.jobs.find((item) => item.mediaId === file.id);
                     return <div className={styles.checks}>
                       {job && <Badge tone={isAnalysing(job.status) ? 'ai' : job.status === 'FAILED' ? 'danger' : 'brand'}>{analysisLabels[job.status]}</Badge>}
