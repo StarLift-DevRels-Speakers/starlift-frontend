@@ -97,7 +97,7 @@ export function TopBar({ role, user, hasSubscription, notifications, sidebarId, 
           <Avatar name={user.name} size="sm" decorative />
         </Link>
         {demoEnabled ? (
-          <Button variant="text" size="sm" className={styles.signOut} onClick={() => window.location.assign(role === 'speaker' ? '/devrel' : '/speaker')}>
+          <Button variant="text" size="sm" className={styles.signOut} onClick={() => window.location.assign(`${import.meta.env.BASE_URL}${role === 'speaker' ? 'devrel' : 'speaker'}`)}>
             {role === 'speaker' ? 'Демо: DevRel' : 'Демо: Спикер'}
           </Button>
         ) : <Button variant="text" size="sm" className={styles.signOut} onClick={() => void signOut()}>Выйти</Button>}

@@ -5,5 +5,5 @@ export function feedbackPath(token: string): string {
 
 /** Absolute link the speaker shares with listeners. */
 export function feedbackUrl(token: string): string {
-  return `${window.location.origin}${feedbackPath(token)}`;
+  return `${window.location.origin}${import.meta.env.BASE_URL}${feedbackPath(token).slice(1)}`;
 }

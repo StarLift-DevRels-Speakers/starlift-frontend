@@ -108,4 +108,4 @@ export const router = createBrowserRouter([
   // Component showcase for development.
   { path: '/ui-kit', element: <UiKitPage /> },
   { path: '*', element: <Navigate to="/" replace /> },
-]);
+], { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' });

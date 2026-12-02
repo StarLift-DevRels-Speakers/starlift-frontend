@@ -1,10 +1,8 @@
 import { getSession, setSession, syncSession, type Session } from '@/auth/session';
 import { demoEnabled } from '@/demo/config';
 
-// Vite proxies same-origin requests in development. Production uses the backend directly.
-const BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? '' : 'https://startlift.duckdns.org')
-).replace(/\/+$/, '');
+const configuredApiBase = import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? '' : 'https://startlift.duckdns.org');
+const BASE_URL = (configuredApiBase === '' ? import.meta.env.BASE_URL : configuredApiBase).replace(/\/+$/, '');
 
 /** Backend error with the user-facing message from the RFC 7807 `detail`. */
 export class ApiError extends Error {
